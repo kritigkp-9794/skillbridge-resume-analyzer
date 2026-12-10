@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Build Your Career</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+.dark-landing{
+    font-family:'Inter',Arial,sans-serif;
+    background:#09051b;color:#fff;overflow-x:hidden;overflow-y:auto;
+}
+.dark-landing a{text-decoration:none}
+.dark-nav{
+    min-height:78px;padding:16px 8%;
+    display:flex;align-items:center;justify-content:space-between;
+    background:#100824;border-bottom:1px solid #ffffff16;
+    position:relative;z-index:5;
+}
+.dark-logo{font-size:23px;font-weight:800;letter-spacing:.5px;color:#fff}
+.dark-logo span{color:#b66aff}
+.dark-menu{display:flex;align-items:center;gap:34px}
+.dark-menu a{color:#d9cce9;font-size:14px;font-weight:600;transition:.3s}
+.dark-menu a:hover{color:#c27aff}
+.dark-actions{display:flex;align-items:center;gap:13px}
+.dark-login{color:white;font-weight:600;padding:12px 20px;border:1px solid #a66bea;border-radius:30px}
+.dark-btn{
+    display:inline-block;padding:14px 23px;border-radius:30px;
+    color:#fff!important;font-size:14px;font-weight:700;
+    background:linear-gradient(110deg,#7928ed,#bd42ff);
+    box-shadow:0 7px 25px #8b35f566;transition:.3s;
+}
+.dark-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #9a42ff88}
+.dark-hero{
+    position:relative;padding:85px 9% 40px;
+    display:grid;grid-template-columns:1.05fr .95fr;
+    gap:35px;align-items:center;
+    background:
+      radial-gradient(ellipse at 80% 50%,#55129c88,transparent 43%),
+      radial-gradient(ellipse at 5% 0%,#5815b866,transparent 38%),
+      linear-gradient(120deg,#100626,#09051b 75%);
+}
+.dark-hero:before{
+    content:"";position:absolute;width:450px;height:450px;
+    border:1px solid #a34cff25;border-radius:50%;
+    right:5%;top:5%;pointer-events:none;
+}
+.dark-hero-content{position:relative;z-index:2}
+.dark-label{
+    display:inline-block;padding:10px 17px;border-radius:30px;
+    background:#8d36e52c;border:1px solid #bd79ff55;
+    color:#d9aaff;font-size:12px;font-weight:700;letter-spacing:1px;
+}
+.dark-hero h1{
+    margin:25px 0 20px;font-size:clamp(39px,5vw,64px);
+    line-height:1.13;font-weight:800;letter-spacing:-2px;
+    color:#fff;
+}
+.dark-hero h1 span{
+    background:linear-gradient(90deg,#b76bff,#e35cff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.dark-hero-content>p{
+    max-width:540px;color:#c5b6d7;
+    font-size:16px;line-height:1.9;margin-bottom:30px;
+}
+.dark-hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.dark-secondary{
+    padding:13px 22px;border:1px solid #bd79ff;
+    color:white!important;border-radius:30px;font-size:14px;font-weight:700;
+}
+.dark-visual{position:relative;min-height:390px;display:flex;align-items:center;justify-content:center}
+.dark-glow{
+    position:absolute;width:310px;height:310px;border-radius:50%;
+    background:#942dff44;filter:blur(65px);
+}
+.dark-person{
+    position:absolute;left:0;bottom:30px;width:48%;
+    text-align:center;font-size:105px;
+    filter:drop-shadow(0 0 25px #a34cff77);
+}
+.dark-laptop{
+    display:inline-block;font-size:75px;
+    background:#261044;border:1px solid #a65bff;
+    border-radius:24px;padding:20px;
+    box-shadow:0 0 35px #9b36ff55;
+}
+.dark-analysis{
+    position:relative;z-index:2;width:320px;margin-left:auto;
+    padding:25px;border-radius:23px;
+    background:linear-gradient(145deg,#fff,#eee5ff);
+    color:#24123c;border:1px solid #d4b2ff;
+    box-shadow:0 15px 55px #9d43ff44;
+}
+.dark-analysis h3{font-size:18px;margin-bottom:8px}
+.dark-analysis small{color:#75658a}
+.dark-analysis-main{display:flex;align-items:center;gap:18px;margin:24px 0}
+.dark-circle{
+    width:100px;height:100px;border-radius:50%;
+    background:conic-gradient(#19c98c 0 85%,#ddd2eb 85%);
+    display:grid;place-items:center;
+}
+.dark-circle:before{
+    content:"85%";width:76px;height:76px;border-radius:50%;
+    background:white;display:grid;place-items:center;
+    font-size:24px;font-weight:800;
+}
+.dark-skill-list{font-size:12px;line-height:2.2}
+.dark-recommend{
+    padding:14px;border-radius:12px;
+    background:linear-gradient(90deg,#8d37e8,#b54bea);
+    color:white;font-size:13px;font-weight:700;text-align:center;
+}
+.dark-features{
+    padding:0 9% 70px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+    background:#09051b;
+}
+.dark-feature{
+    display:flex;align-items:center;gap:15px;padding:22px 18px;
+    background:linear-gradient(135deg,#24113e,#160b2c);
+    border:1px solid #a04bea55;border-radius:17px;
+    transition:.3s;
+}
+.dark-feature:hover{transform:translateY(-6px);border-color:#bd73ff;box-shadow:0 10px 35px #8b35f533}
+.dark-feature-icon{font-size:32px}
+.dark-feature h3{font-size:14px;margin-bottom:6px}
+.dark-feature p{font-size:11px;color:#b9a8cd;line-height:1.5}
+.dark-section{padding:85px 9%;text-align:center;background:#100824}
+.dark-section-title{font-size:36px;margin:12px 0;color:white}
+.dark-section-sub{color:#b9a9ca;line-height:1.8}
+.dark-steps{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:18px;margin-top:40px;
+}
+.dark-step{
+    padding:28px 18px;background:#211137;
+    border:1px solid #7138a5;border-radius:18px;
+}
+.dark-step strong{font-size:32px;color:#bd73ff}
+.dark-step h3{margin:15px 0 9px;font-size:16px}
+.dark-step p{color:#b9a9ca;font-size:13px;line-height:1.7}
+.dark-about{
+    padding:80px 10%;text-align:center;
+    background:radial-gradient(ellipse at center,#40146b,#120824 70%);
+}
+.dark-about p{max-width:850px;margin:20px auto;color:#c5b6d7;line-height:1.9}
+.dark-cta{
+    margin:65px 9%;padding:55px 25px;text-align:center;
+    background:linear-gradient(110deg,#40116f,#8b2bd2);
+    border:1px solid #c47aff66;border-radius:25px;
+    box-shadow:0 15px 50px #6e22a944;
+}
+.dark-cta h2{font-size:32px;margin-bottom:15px}
+.dark-cta p{color:#eee0ff;margin-bottom:25px}
+.dark-footer{
+    padding:30px 8%;text-align:center;
+    background:#070311;border-top:1px solid #ffffff15;color:#bcaaca;
+}
+.dark-footer strong{color:#c17aff;font-size:20px}
+.dark-footer p{font-size:13px;margin:10px 0}
+@media(max-width:950px){
+    .dark-menu{gap:15px}
+    .dark-hero{padding:65px 6%;grid-template-columns:1fr}
+    .dark-visual{min-height:370px}
+    .dark-features{padding:0 6% 60px;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+    .dark-nav{padding:17px 5%;flex-wrap:wrap;gap:15px}
+    .dark-menu{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+    .dark-menu a{font-size:12px}
+    .dark-logo{font-size:19px}
+    .dark-login{padding:9px 12px;font-size:12px}
+    .dark-btn{padding:11px 14px;font-size:12px}
+    .dark-hero{padding:55px 6% 35px}
+    .dark-hero h1{font-size:42px;letter-spacing:-1px}
+    .dark-visual{min-height:340px}
+    .dark-person{font-size:75px}
+    .dark-analysis{width:250px;padding:17px}
+    .dark-circle{width:75px;height:75px}
+    .dark-circle:before{width:58px;height:58px;font-size:19px}
+    .dark-features,.dark-steps{grid-template-columns:1fr}
+    .dark-section-title{font-size:28px}
+    .dark-cta h2{font-size:25px}
+}
+</style>
+</head>
+
+<body class="dark-landing">
+
+<nav class="dark-nav">
+    <a href="#home" class="dark-logo">🎓 SKILL<span>BRIDGE</span></a>
+
+    <div class="dark-menu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="dark-actions">
+        <a class="dark-login" href="{{ url_for('login') }}">Login</a>
+        <a class="dark-btn" href="{{ url_for('register') }}">Get Started</a>
+    </div>
+</nav>
+
+<main>
+<section class="dark-hero" id="home">
+    <div class="dark-hero-content">
+        <div class="dark-label">✦ AI-POWERED CAREER ANALYSIS</div>
+
+        <h1>Build Your Skills.<br>
+        Bridge Your <span>Career Gap.</span></h1>
+
+        <p>
+            Discover your strengths, identify missing skills and get
+            personalized learning recommendations with SkillBridge.
+            Take the next step towards your dream career.
+        </p>
+
+        <div class="dark-hero-buttons">
+            <a href="{{ url_for('register') }}" class="dark-btn">
+                Start Your Journey →
+            </a>
+            <a href="#features" class="dark-secondary">
+                ◉ Explore Features
+            </a>
+        </div>
+    </div>
+
+    <div class="dark-visual">
+        <div class="dark-glow"></div>
+
+        <div class="dark-person">
+            👩🏻‍💻
+            <div class="dark-laptop">💻</div>
+        </div>
+
+        <div class="dark-analysis">
+            <h3>✦ Your Career Analysis</h3>
+            <small>Example resume analysis preview</small>
+
+            <div class="dark-analysis-main">
+                <div>
+                    <div class="dark-circle"></div>
+                    <p style="text-align:center;font-size:12px;font-weight:bold;margin-top:7px">Skill Match</p>
+                </div>
+                <div class="dark-skill-list">
+                    <div>🟢 Python</div>
+                    <div>🟢 Data Analysis</div>
+                    <div>🟡 Machine Learning</div>
+                    <div>🟢 Problem Solving</div>
+                </div>
+            </div>
+
+            <div class="dark-recommend">
+                💡 Get Personalized Recommendations →
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dark-features" id="features">
+    <div class="dark-feature">
+        <div class="dark-feature-icon">📄</div>
+        <div><h3>Resume Analysis</h3><p>Extract skills from your resume</p></div>
+    </div>
+    <div class="dark-feature">
+        <div class="dark-feature-icon">🎯</div>
+        <div><h3>Skill Gap Detection</h3><p>Find what you need to learn</p></div>
+    </div>
+    <div class="dark-feature">
+        <div class="dark-feature-icon">📈</div>
+        <div><h3>Match Percentage</h3><p>Know your compatibility</p></div>
+    </div>
+    <div class="dark-feature">
+        <div class="dark-feature-icon">🚀</div>
+        <div><h3>Learning Guidance</h3><p>Get career improvement tips</p></div>
+    </div>
+</section>
+
+<section class="dark-section" id="how">
+    <div class="dark-label">SIMPLE PROCESS</div>
+    <h2 class="dark-section-title">How SkillBridge Works</h2>
+    <p class="dark-section-sub">Four simple steps to discover your career skill gaps.</p>
+
+    <div class="dark-steps">
+        <div class="dark-step"><strong>01</strong><h3>Create Account</h3><p>Register and access your account.</p></div>
+        <div class="dark-step"><strong>02</strong><h3>Upload Resume</h3><p>Upload your resume in PDF format.</p></div>
+        <div class="dark-step"><strong>03</strong><h3>Analyze Skills</h3><p>Select a job role and analyze your skills.</p></div>
+        <div class="dark-step"><strong>04</strong><h3>View Results</h3><p>Explore your skill match and recommendations.</p></div>
+    </div>
+</section>
+
+<section class="dark-about" id="about">
+    <div class="dark-label">ABOUT OUR PROJECT</div>
+    <h2 class="dark-section-title">Connecting Skills With Opportunities</h2>
+    <p>
+        SkillBridge is a smart resume and skill gap analysis platform
+        designed to help students understand their current skills,
+        compare them with job-role requirements and identify areas
+        for improvement. Our goal is to support better career preparation.
+    </p>
+</section>
+
+<section class="dark-cta">
+    <h2>Ready to Bridge Your Career Gap?</h2>
+    <p>Discover your skills and take a confident step towards your future.</p>
+    <a href="{{ url_for('register') }}" class="dark-btn">Get Started Today →</a>
+</section>
+</main>
+
+<footer class="dark-footer">
+    <strong>🎓 SKILLBRIDGE</strong>
+    <p>Smart Career Analysis | Empowering Students for a Better Career Future</p>
+    <small>© 2026 SkillBridge. All Rights Reserved.</small>
+</footer>
+
+</body>
+</html>

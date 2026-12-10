@@ -1,48 +1,338 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dashboard - Resume Analyzer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SkillBridge</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.dashboard-page {
+            min-height: 100vh;
+            background: #09051b;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 30px 7%;
+        }
+
+        .dashboard-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        .dashboard-logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #c99aff;
+        }
+
+        .dashboard-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .dashboard-nav a:hover {
+            color: #c99aff;
+        }
+
+        .dashboard-header {
+            padding: 40px 0;
+        }
+
+        .dashboard-tag {
+            display: inline-block;
+            padding: 9px 17px;
+            background: rgba(157, 78, 221, 0.15);
+            border: 1px solid #7138a5;
+            color: #d7b5ff;
+            border-radius: 25px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .dashboard-header h1 span {
+            color: #bd82ff;
+        }
+
+        .dashboard-header p {
+            color: #bcb1cc;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .dashboard-main-card {
+            background: linear-gradient(120deg, #29134a, #160d2d);
+            border: 1px solid #63369a;
+            border-radius: 22px;
+            padding: 38px;
+            margin: 20px 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+        }
+
+        .dashboard-main-card h2 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-main-card p {
+            color: #c8bdd8;
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-icon {
+            font-size: 75px;
+            padding: 20px;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #8139c9, #b45cff);
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(174, 92, 255, 0.3);
+        }
+
+        .dashboard-section-title {
+            font-size: 23px;
+            margin: 40px 0 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: #160e29;
+            border: 1px solid #392454;
+            border-radius: 18px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: #9b55dc;
+        }
+
+        .dashboard-card .card-icon {
+            font-size: 32px;
+            margin-bottom: 17px;
+        }
+
+        .dashboard-card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-card p {
+            color: #bcb1cc;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid #9958d1;
+            color: #d9baff;
+            padding: 11px 20px;
+        }
+
+        .secondary-btn:hover {
+            background: #7138a5;
+        }
+
+        .dashboard-footer {
+            border-top: 1px solid #302044;
+            margin-top: 55px;
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #9d91ae;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            color: #ffb6c1;
+            text-decoration: none;
+            border: 1px solid #81405d;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #54213e;
+        }
+
+        @media(max-width: 700px) {
+            body.dashboard-page {
+                padding: 22px 5%;
+            }
+
+            .dashboard-nav {
+                margin-bottom: 30px;
+            }
+
+            .dashboard-nav a {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 30px;
+            }
+
+            .dashboard-main-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px;
+            }
+
+            .dashboard-icon {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-footer {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
 
 <body class="dashboard-page">
 
     <div class="dashboard-container">
 
+        <nav class="dashboard-nav">
+            <div class="dashboard-logo">SKILLBRIDGE.</div>
+
+            <div>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </nav>
+
         <div class="dashboard-header">
-            <h1>Welcome, {{ session["user_name"] }}!</h1>
-            <p>Your Personal Career Development Dashboard</p>
-        </div>
+            <span class="dashboard-tag">✦ YOUR CAREER WORKSPACE</span>
 
-        <div class="dashboard-card">
-            <h2>AI-Based Resume Analyzer</h2>
-
-            <p>
-                Analyze your resume, identify your skills,
-                discover missing skills and improve your career opportunities.
-            </p>
-
-            <a href="/analyzer" class="dashboard-btn">
-                Analyze Your Resume
-            </a>
-        </div>
-
-        <div class="dashboard-card">
-            <h2>About Our Project</h2>
+            <h1>
+                Welcome back,<br>
+                <span>{{ session["user_name"] }}!</span>
+            </h1>
 
             <p>
-                Our system helps students understand their skill gaps
-                and prepare for their desired job roles.
+                Your journey towards a better career starts here.
+                Analyze your resume, discover your skill gaps
+                and prepare yourself for your dream job.
             </p>
+        </div>
 
-            <a href="/about" class="dashboard-btn secondary-btn">
-                Learn More
-            </a>
+        <div class="dashboard-main-card">
+            <div>
+                <h2>AI-Based Resume Analyzer</h2>
+
+                <p>
+                    Discover your professional strengths, identify missing
+                    skills and understand how well your resume matches
+                    your desired job role.
+                </p>
+
+                <a href="/analyzer" class="dashboard-btn">
+                    Analyze Your Resume →
+                </a>
+            </div>
+
+            <div class="dashboard-icon">📄</div>
+        </div>
+
+        <h2 class="dashboard-section-title">Explore SkillBridge</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="card-icon">🎯</div>
+
+                <h2>Skill Gap Analysis</h2>
+
+                <p>
+                    Identify the skills you already have and discover
+                    the important skills you need to improve for your
+                    selected job role.
+                </p>
+
+                <a href="/analyzer" class="dashboard-btn">
+                    Start Analysis
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🚀</div>
+
+                <h2>Career Development</h2>
+
+                <p>
+                    Understand our project and learn how SkillBridge
+                    helps students prepare for industry requirements
+                    and career opportunities.
+                </p>
+
+                <a href="/about" class="dashboard-btn secondary-btn">
+                    Learn More
+                </a>
+            </div>
+
         </div>
 
         <div class="dashboard-footer">
-            <a href="/logout" class="logout-btn">Logout</a>
+            <p>© 2026 SkillBridge. Smart Career Analysis.</p>
+
+            <a href="/logout" class="logout-btn">Logout ↗</a>
         </div>
 
     </div>

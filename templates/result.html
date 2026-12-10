@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Analysis Result | Skill Analyzer</title>
+    <title>SkillBridge | Analysis Report</title>
 
     <style>
         * {
@@ -16,65 +16,67 @@
 
         body {
             min-height: 100vh;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #241044, #63349b, #c8a2e8);
+            padding: 35px 18px;
+            background: #09051b;
+            color: white;
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1000px;
             margin: auto;
-            padding: 40px;
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 18px 50px rgba(20, 5, 45, 0.3);
         }
 
         .top-label {
             text-align: center;
-            color: #9363c5;
+            color: #c99aff;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 3px;
-            margin-bottom: 10px;
+            margin-bottom: 13px;
         }
 
         h1 {
             text-align: center;
-            color: #45216e;
-            font-size: 32px;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .heading-text {
+            text-align: center;
+            color: #bcb1cc;
             margin-bottom: 12px;
         }
 
         .role {
             text-align: center;
-            color: #756487;
-            font-size: 16px;
-            margin-bottom: 25px;
+            color: #bcb1cc;
+            font-size: 15px;
+            margin-bottom: 35px;
         }
 
         .role b {
-            color: #713bb0;
+            color: #c99aff;
         }
 
         .overview {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin: 25px 0;
+            gap: 22px;
+            margin-bottom: 25px;
         }
 
         .overview-card {
-            padding: 25px;
-            border-radius: 18px;
-            background: #faf7ff;
-            border: 1px solid #eadcf8;
+            padding: 28px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #211239, #150c27);
+            border: 1px solid #533278;
             text-align: center;
         }
 
         .overview-card h3 {
-            color: #542783;
-            font-size: 17px;
-            margin-bottom: 15px;
+            color: #e6d5fa;
+            font-size: 18px;
+            margin-bottom: 20px;
         }
 
         .match {
@@ -90,7 +92,7 @@
             width: 145px;
             height: 145px;
             border-radius: 50%;
-            background: #ffffff;
+            background: #160d28;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -98,26 +100,26 @@
         }
 
         .match-content h2 {
-            color: #542783;
+            color: #d0a5ff;
             font-size: 38px;
         }
 
         .match-content span {
-            color: #756487;
+            color: #bcb1cc;
             font-size: 13px;
         }
 
         .nlp-number {
-            font-size: 42px;
+            font-size: 43px;
             font-weight: 700;
-            color: #713bb0;
+            color: #c99aff;
             margin: 20px 0 12px;
         }
 
         .progress-track {
             height: 12px;
             width: 100%;
-            background: #eadcf8;
+            background: #38244e;
             border-radius: 20px;
             overflow: hidden;
             margin: 15px 0;
@@ -125,35 +127,36 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #b477df, #542783);
+            background: linear-gradient(90deg, #b477df, #7838ba);
             border-radius: 20px;
         }
 
         .description {
-            color: #756487;
+            color: #bcb1cc;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.7;
+            margin-top: 15px;
         }
 
         .section {
-            margin-top: 24px;
-            padding: 25px;
-            border-radius: 17px;
-            background: #faf7ff;
-            border: 1px solid #eadcf8;
+            margin-top: 23px;
+            padding: 27px;
+            border-radius: 18px;
+            background: #160e29;
+            border: 1px solid #392454;
         }
 
         .section h3 {
-            color: #542783;
-            margin-bottom: 18px;
+            color: #d7b5ff;
+            margin-bottom: 13px;
             font-size: 20px;
         }
 
         .section-subtitle {
-            color: #89799b;
+            color: #a99ab9;
             font-size: 13px;
-            margin-top: -10px;
-            margin-bottom: 17px;
+            margin-bottom: 20px;
+            line-height: 1.6;
         }
 
         .skills {
@@ -166,104 +169,105 @@
             display: inline-block;
             padding: 9px 16px;
             border-radius: 25px;
-            background: #eadcf8;
-            color: #542783;
-            font-size: 14px;
+            background: #35204e;
+            border: 1px solid #68458d;
+            color: #e5d0ff;
+            font-size: 13px;
             font-weight: 600;
         }
 
         .found {
-            background: #dcf5e8;
-            color: #18794e;
+            background: #123c32;
+            border-color: #247c5b;
+            color: #9aefc1;
         }
 
         .missing {
-            background: #ffe3e3;
-            color: #c0392b;
+            background: #48202e;
+            border-color: #91445d;
+            color: #ffb7c5;
         }
 
         .recommendation {
-            padding: 17px;
+            padding: 19px;
             margin: 13px 0;
-            background: #ffffff;
-            border-left: 4px solid #8955d4;
+            background: #211433;
+            border-left: 4px solid #a66be0;
             border-radius: 11px;
-            box-shadow: 0 3px 12px rgba(40, 10, 70, 0.06);
         }
 
         .recommendation b {
-            color: #542783;
+            color: #d7b5ff;
             font-size: 16px;
         }
 
         .recommendation p {
-            color: #756487;
-            margin-top: 7px;
-            line-height: 1.6;
+            color: #c2b5d1;
+            margin-top: 8px;
+            line-height: 1.7;
             font-size: 14px;
         }
 
         .success-message {
-            padding: 14px;
-            background: #e2f7eb;
-            color: #18794e;
+            padding: 15px;
+            background: #123c32;
+            color: #9aefc1;
+            border: 1px solid #247c5b;
             border-radius: 10px;
             font-weight: 600;
         }
 
         .print-btn {
             display: block;
-            margin: 30px auto 15px;
+            margin: 32px auto 15px;
             padding: 15px 30px;
             border: none;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #914bd1, #51218c);
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7838ba, #b45cff);
             color: white;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.3s;
         }
 
         .print-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 7px 18px rgba(81, 33, 140, 0.3);
+            box-shadow: 0 8px 20px rgba(174,92,255,0.3);
         }
 
         .back {
             display: block;
             width: fit-content;
-            margin: 15px auto 0;
-            padding: 13px 30px;
+            margin: 15px auto;
+            padding: 13px 25px;
             text-decoration: none;
-            color: white;
-            background: linear-gradient(135deg, #b477df, #7540b5);
+            color: #e5d0ff;
+            background: #24143b;
+            border: 1px solid #8050b3;
             border-radius: 10px;
             font-weight: 600;
         }
 
         .back:hover {
-            opacity: 0.9;
+            background: #513075;
         }
 
         .footer {
             text-align: center;
-            color: #9a8aab;
+            color: #9586a8;
             font-size: 12px;
-            margin-top: 28px;
+            margin-top: 30px;
+            line-height: 1.8;
         }
 
-        @media (max-width: 650px) {
+        @media(max-width: 650px) {
             body {
-                padding: 20px 12px;
-            }
-
-            .container {
-                padding: 25px 16px;
+                padding: 22px 12px;
             }
 
             h1 {
-                font-size: 25px;
+                font-size: 27px;
             }
 
             .overview {
@@ -271,7 +275,7 @@
             }
 
             .section {
-                padding: 19px;
+                padding: 20px;
             }
 
             .match {
@@ -285,25 +289,133 @@
             }
         }
 
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
+        
+@media print {
 
-            .container {
-                box-shadow: none;
-                max-width: 100%;
-            }
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
 
-            .print-btn, .back {
-                display: none;
-            }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
 
-            .section, .overview-card {
-                break-inside: avoid;
-            }
-        }
+    body {
+        background: #09051b !important;
+        color: white !important;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .top-label {
+        color: #c99aff !important;
+    }
+
+    h1 {
+        color: white !important;
+    }
+
+    .heading-text,
+    .role {
+        color: #bcb1cc !important;
+    }
+
+    .role b {
+        color: #c99aff !important;
+    }
+
+    .overview-card {
+        background: linear-gradient(145deg, #211239, #150c27) !important;
+        color: white !important;
+        border: 1px solid #533278 !important;
+        break-inside: avoid;
+    }
+
+    .overview-card h3,
+    .section h3 {
+        color: #d7b5ff !important;
+    }
+
+    .section {
+        background: #160e29 !important;
+        color: white !important;
+        border: 1px solid #392454 !important;
+        break-inside: avoid;
+    }
+
+    .section-subtitle,
+    .description,
+    .recommendation p {
+        color: #c2b5d1 !important;
+    }
+
+    .match-content {
+        background: #160d28 !important;
+    }
+
+    .match-content h2,
+    .nlp-number {
+        color: #d0a5ff !important;
+    }
+
+    .match-content span {
+        color: #bcb1cc !important;
+    }
+
+    .skill {
+        background: #35204e !important;
+        color: #e5d0ff !important;
+        border: 1px solid #68458d !important;
+    }
+
+    .skill.found {
+        background: #123c32 !important;
+        color: #9aefc1 !important;
+    }
+
+    .skill.missing {
+        background: #48202e !important;
+        color: #ffb7c5 !important;
+    }
+
+    .recommendation {
+        background: #211433 !important;
+        border-left: 4px solid #a66be0 !important;
+        break-inside: avoid;
+    }
+
+    .recommendation b {
+        color: #d7b5ff !important;
+    }
+
+    .progress-track {
+        background: #38244e !important;
+    }
+
+    .progress-fill {
+        background: #a66be0 !important;
+    }
+
+    .success-message {
+        background: #123c32 !important;
+        color: #9aefc1 !important;
+    }
+
+    .footer {
+        color: #9586a8 !important;
+    }
+
+    .print-btn,
+    .back {
+        display: none !important;
+    }
+}
+
     </style>
 </head>
 
@@ -311,15 +423,20 @@
 
 <div class="container">
 
-    <div class="top-label">SKILLBRIDGE CAREER ANALYSIS</div>
+    <div class="top-label">✦ SKILLBRIDGE CAREER ANALYSIS</div>
 
-    <h1>Resume Analysis Result</h1>
+    <h1>Resume Analysis Report</h1>
+
+    <p class="heading-text">
+        Your Resume Analysis is Complete!
+    </p>
 
     <p class="role">
         Selected Job Role: <b>{{ job_role }}</b>
     </p>
 
     <!-- MATCH OVERVIEW -->
+
     <div class="overview">
 
         <div class="overview-card">
@@ -327,7 +444,7 @@
             <h3>Skill Match</h3>
 
             <div class="match"
-                 style="background: conic-gradient(#8955d4 0 {{ match_percentage }}%, #eadcf8 {{ match_percentage }}% 100%);">
+                 style="background: conic-gradient(#a66be0 0 {{ match_percentage }}%, #38244e {{ match_percentage }}% 100%);">
 
                 <div class="match-content">
                     <h2>{{ match_percentage }}%</h2>
@@ -341,7 +458,6 @@
             </p>
 
         </div>
-
 
         <div class="overview-card">
 
@@ -366,11 +482,11 @@
 
     </div>
 
-
     <!-- REQUIRED SKILLS -->
+
     <div class="section">
 
-        <h3>Required Skills</h3>
+        <h3>✦ Required Skills</h3>
 
         <p class="section-subtitle">
             Skills expected for this job role.
@@ -388,11 +504,11 @@
 
     </div>
 
-
     <!-- FOUND SKILLS -->
+
     <div class="section">
 
-        <h3>Skills Found in Your Resume</h3>
+        <h3>✓ Skills Found in Your Resume</h3>
 
         <p class="section-subtitle">
             Skills successfully detected in your uploaded resume.
@@ -410,11 +526,11 @@
 
     </div>
 
-
     <!-- MISSING SKILLS -->
+
     <div class="section">
 
-        <h3>Missing Skills</h3>
+        <h3>✧ Missing Skills</h3>
 
         <p class="section-subtitle">
             Skills you should learn to improve your job readiness.
@@ -434,11 +550,11 @@
 
     </div>
 
-
     <!-- LEARNING RECOMMENDATIONS -->
+
     <div class="section">
 
-        <h3>Personalized Learning Recommendations</h3>
+        <h3>🚀 Personalized Learning Recommendations</h3>
 
         <p class="section-subtitle">
             Suggested learning steps based on your missing skills.
@@ -464,20 +580,20 @@
 
     </div>
 
-
     <!-- ACTION BUTTONS -->
+
     <button class="print-btn" onclick="window.print()">
         Download Report / Print
     </button>
 
     <a href="/analyzer" class="back">
-    ← Go Back
-</a>
+        ← Analyze Another Resume
+    </a>
 
     <div class="footer">
         Resume Analyzer & Skill Gap Analyzer
         <br>
-        SKILLBRIDGE • CAREER ANALYSIS
+        SKILLBRIDGE • SMART CAREER ANALYSIS
     </div>
 
 </div>

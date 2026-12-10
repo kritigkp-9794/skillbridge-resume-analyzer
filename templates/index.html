@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SkillBridge - AI Resume Analyzer</title>
+    <title>SkillBridge | AI Resume Analyzer</title>
 
     <style>
         * {
@@ -17,35 +17,25 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(
-                135deg,
-                #2b1055 0%,
-                #6938a5 50%,
-                #c8a2e8 100%
-            );
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 100px 20px 35px;
+            background: #09051b;
+            color: white;
+            padding: 25px 6%;
         }
 
-        /* Navigation Bar */
+        /* Navigation */
 
         .navbar {
-            position: absolute;
-            top: 20px;
-            left: 25px;
-            right: 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 45px;
         }
 
         .nav-brand {
-            color: white;
-            font-size: 23px;
+            font-size: 25px;
             font-weight: 800;
             letter-spacing: 1px;
+            color: #c99aff;
         }
 
         .nav-links {
@@ -56,139 +46,217 @@
         .nav-links a {
             text-decoration: none;
             padding: 11px 20px;
-            border-radius: 25px;
-            font-weight: 700;
+            border-radius: 9px;
             font-size: 14px;
+            font-weight: 700;
             transition: 0.3s;
         }
 
         .dashboard-link {
-            background: white;
-            color: #51218c;
+            background: #24123e;
+            border: 1px solid #7043a0;
+            color: white;
         }
 
         .logout-link {
-            background: #51218c;
+            background: #7038a8;
             color: white;
         }
 
         .nav-links a:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-3px);
+            opacity: 0.85;
         }
 
-        /* Main Container */
+        /* Main Layout */
+
+        .main-wrapper {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .left-content {
+            padding: 20px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(157, 78, 221, 0.15);
+            border: 1px solid #7138a5;
+            color: #d7b5ff;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .left-content h1 {
+            font-size: 43px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .left-content h1 span {
+            color: #c18aff;
+        }
+
+        .left-content p {
+            color: #bcb1cc;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            margin: 16px 0;
+            color: #e3d8f0;
+            font-size: 14px;
+        }
+
+        .benefit-list li span {
+            color: #c18aff;
+            margin-right: 10px;
+        }
+
+        /* Analyzer Card */
 
         .container {
             width: 100%;
-            max-width: 680px;
-            background: #ffffff;
-            padding: 42px;
-            border-radius: 25px;
-            box-shadow: 0 20px 60px rgba(20, 5, 45, 0.35);
+            background: linear-gradient(145deg, #1d1033, #130b25);
+            border: 1px solid #55327d;
+            padding: 38px;
+            border-radius: 23px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
         }
 
         .logo {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            background: #f0e5ff;
-            border-radius: 22px;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            background: #352052;
+            border: 1px solid #8050b3;
+            border-radius: 18px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 42px;
+            font-size: 33px;
         }
 
-        h1 {
+        .container h2 {
             text-align: center;
-            color: #43206d;
-            font-size: 32px;
+            font-size: 27px;
             margin-bottom: 12px;
         }
 
         .subtitle {
             text-align: center;
-            color: #71627f;
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
-
-        .tag {
-            display: block;
-            width: fit-content;
-            margin: 0 auto 18px;
-            background: #f0e5ff;
-            color: #7139a8;
-            padding: 9px 18px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 700;
+            color: #bcb1cc;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
         }
 
         label {
             display: block;
             font-weight: 700;
-            color: #48236f;
+            color: #eadcff;
             margin-bottom: 12px;
+            font-size: 14px;
         }
 
+        /* Upload Box */
+
         .upload-box {
-            border: 2px dashed #a77bd1;
-            background: #faf7ff;
-            border-radius: 16px;
-            padding: 28px 18px;
+            border: 2px dashed #8551b7;
+            background: #10091f;
+            border-radius: 15px;
+            padding: 25px 18px;
             text-align: center;
             margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            border-color: #c18aff;
+            background: #1b1030;
         }
 
         .upload-icon {
-            font-size: 40px;
+            font-size: 38px;
             margin-bottom: 12px;
         }
 
         .upload-box p {
-            color: #59476b;
+            color: #e8d9f8;
             margin-bottom: 10px;
+            font-size: 14px;
         }
 
         .upload-box small {
-            color: #9688a5;
+            color: #a99ab9;
         }
 
         input[type="file"] {
             display: block;
             width: 100%;
             margin-top: 18px;
-            font-size: 14px;
-            color: #59476b;
+            font-size: 13px;
+            color: #d7c9e6;
         }
+
+        input[type="file"]::file-selector-button {
+            background: #7038a8;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        /* Job Role */
 
         select {
             width: 100%;
             padding: 15px;
-            border: 1.5px solid #ddcbed;
-            border-radius: 12px;
-            background: #faf7ff;
-            font-size: 15px;
-            color: #48236f;
+            border: 1px solid #634080;
+            border-radius: 10px;
+            background: #10091f;
+            font-size: 14px;
+            color: white;
             margin-bottom: 25px;
             outline: none;
         }
 
         select:focus {
-            border-color: #8848c7;
-            box-shadow: 0 0 0 3px rgba(136, 72, 199, 0.12);
+            border-color: #c18aff;
+            box-shadow: 0 0 0 3px rgba(193,138,255,0.12);
         }
+
+        select option {
+            background: #190e2b;
+            color: white;
+        }
+
+        /* Analyze Button */
 
         button {
             width: 100%;
             padding: 16px;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #914bd1, #51218c);
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7838ba, #b45cff);
             color: white;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.3s;
@@ -196,27 +264,50 @@
 
         button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 9px 22px rgba(81, 33, 140, 0.3);
+            box-shadow: 0 8px 25px rgba(174,92,255,0.3);
         }
 
         .footer {
             text-align: center;
-            color: #9688a5;
-            font-size: 13px;
+            color: #9586a8;
+            font-size: 12px;
             margin-top: 25px;
         }
 
-        /* Mobile Responsive */
+        /* Responsive */
 
-        @media (max-width: 500px) {
+        @media(max-width: 850px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 600px;
+            }
+
+            .left-content {
+                text-align: center;
+            }
+
+            .left-content h1 {
+                font-size: 34px;
+            }
+
+            .benefit-list {
+                display: inline-block;
+                text-align: left;
+            }
+        }
+
+        @media(max-width: 500px) {
+            body {
+                padding: 20px 5%;
+            }
+
             .navbar {
-                left: 15px;
-                right: 15px;
-                top: 15px;
+                margin-bottom: 30px;
             }
 
             .nav-brand {
-                font-size: 17px;
+                font-size: 18px;
             }
 
             .nav-links {
@@ -229,11 +320,11 @@
             }
 
             .container {
-                padding: 28px 20px;
+                padding: 25px 18px;
             }
 
-            h1 {
-                font-size: 26px;
+            .left-content h1 {
+                font-size: 29px;
             }
         }
     </style>
@@ -241,97 +332,122 @@
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
 
-   <div class="navbar">
+    <div class="navbar">
 
-    <div class="nav-brand">
-        SKILLBRIDGE
+        <div class="nav-brand">
+            SKILLBRIDGE.
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}" class="dashboard-link">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                Logout
+            </a>
+
+        </div>
+
     </div>
 
-    <div class="nav-links">
+    <div class="main-wrapper">
 
-        <a href="{{ url_for('dashboard') }}"
-           class="dashboard-link">
-            Dashboard
-        </a>
+        <!-- Left Information Section -->
 
-        <a href="{{ url_for('logout') }}"
-           class="logout-link">
-            Logout
-        </a>
+        <div class="left-content">
 
-    </div>
+            <span class="tag">
+                ✦ SMART CAREER ANALYSIS
+            </span>
 
-</div>
+            <h1>
+                Build Your Career With
+                <span>SkillBridge</span>
+            </h1>
 
+            <p>
+                Your resume tells your professional story.
+                Let SkillBridge help you understand your skills,
+                identify missing skills and prepare for your
+                desired job role.
+            </p>
 
-    <!-- Main Resume Analyzer -->
+            <ul class="benefit-list">
+                <li><span>✦</span> Resume Skill Extraction</li>
+                <li><span>✦</span> Job Role Based Skill Analysis</li>
+                <li><span>✦</span> Missing Skills Identification</li>
+                <li><span>✦</span> Personalized Learning Recommendations</li>
+            </ul>
 
-    <div class="container">
+        </div>
 
-        <div class="logo">📄</div>
+        <!-- Resume Analyzer Form -->
 
-        <span class="tag">
-            ✦ SKILLBRIDGE • SMART CAREER ANALYSIS
-        </span>
+        <div class="container">
 
-        <h1>AI Resume Analyzer</h1>
+            <div class="logo">📄</div>
 
-        <p class="subtitle">
-            Discover your skills, identify skill gaps, and
-            take the next step toward your dream career.
-        </p>
+            <h2>AI Resume Analyzer</h2>
 
-        <form action="/analyze"
-              method="POST"
-              enctype="multipart/form-data">
+            <p class="subtitle">
+                Upload your resume and discover your career potential.
+            </p>
 
-            <label>Upload Your Resume (PDF)</label>
+            <form action="/analyze"
+                  method="POST"
+                  enctype="multipart/form-data">
 
-            <div class="upload-box">
+                <label>Upload Your Resume (PDF)</label>
 
-                <div class="upload-icon">📂</div>
+                <div class="upload-box">
 
-                <p>
-                    <strong>Choose your resume PDF file</strong>
-                </p>
+                    <div class="upload-icon">📂</div>
 
-                <small>
-                    Upload your resume in PDF format
-                </small>
+                    <p>
+                        <strong>Choose your resume PDF file</strong>
+                    </p>
 
-                <input
-                    type="file"
-                    name="resume"
-                    accept=".pdf"
-                    required
-                >
+                    <small>
+                        Select a PDF file from your device
+                    </small>
 
-            </div>
+                    <input
+                        type="file"
+                        name="resume"
+                        accept=".pdf"
+                        required
+                    >
 
-            <label>Select Your Target Job Role</label>
+                </div>
 
-            <select name="job_role" required>
+                <label>Select Your Target Job Role</label>
 
-                <option value="">Choose a job role</option>
-                <option>Python Developer</option>
-                <option>Web Developer</option>
-                <option>Java Developer</option>
-                <option>Data Analyst</option>
-                <option>Software Engineer</option>
+                <select name="job_role" required>
 
-            </select>
+                    <option value="">Choose a job role</option>
+                    <option>Python Developer</option>
+                    <option>Web Developer</option>
+                    <option>Java Developer</option>
+                    <option>Data Analyst</option>
+                    <option>Software Engineer</option>
 
-            <button type="submit">
-                ✨ Analyze My Resume
-            </button>
+                </select>
 
-        </form>
+                <button type="submit">
+                    ✨ Analyze My Resume
+                </button>
 
-        <p class="footer">
-            AI-Based Resume Analyzer & Skill Gap Analyzer
-        </p>
+            </form>
+
+            <p class="footer">
+                SkillBridge • AI-Based Resume Analyzer & Skill Gap Analyzer
+            </p>
+
+        </div>
 
     </div>
 

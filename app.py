@@ -2,6 +2,7 @@
 from flask import Flask, render_template, request
 from flask import session, redirect, url_for, flash
 from werkzeug.security import generate_password_hash, check_password_hash
+
 import fitz
 import sqlite3
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -13,14 +14,20 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "local-development-key")
 
 
+# =====================================
 # DATABASE CONNECTION
+# =====================================
+
 def get_db_connection():
     conn = sqlite3.connect("users.db")
     conn.row_factory = sqlite3.Row
     return conn
 
 
+# =====================================
 # CREATE USERS TABLE
+# =====================================
+
 def create_users_table():
     conn = get_db_connection()
 
@@ -37,7 +44,10 @@ def create_users_table():
     conn.close()
 
 
+# =====================================
 # SKILLS LIST
+# =====================================
+
 skills_list = [
     "Python", "Java", "HTML", "CSS",
     "JavaScript", "SQL", "C", "C++",
@@ -50,7 +60,10 @@ skills_list = [
 ]
 
 
+# =====================================
 # JOB ROLE SKILLS
+# =====================================
+
 job_skills = {
     "Python Developer": [
         "Python", "SQL", "Flask", "Django",
@@ -79,7 +92,10 @@ job_skills = {
 }
 
 
+# =====================================
 # JOB DESCRIPTIONS
+# =====================================
+
 job_descriptions = {
     "Python Developer": """
         Python programming, software development,
@@ -112,7 +128,10 @@ job_descriptions = {
 }
 
 
+# =====================================
 # LEARNING RECOMMENDATIONS
+# =====================================
+
 recommendations = {
     "Python": "Learn Python basics, functions and OOP.",
     "Java": "Learn Java basics, OOP and collections.",
@@ -143,7 +162,10 @@ recommendations = {
 }
 
 
+# =====================================
 # NLP SIMILARITY FUNCTION
+# =====================================
+
 def calculate_nlp_similarity(resume_text, job_role, required_skills):
 
     job_description = job_descriptions.get(job_role, "")
@@ -173,15 +195,42 @@ def calculate_nlp_similarity(resume_text, job_role, required_skills):
         return 0
 
 
+# =====================================
+# PUBLIC HOME PAGE
+# =====================================
+
+@app.route("/")
+def home():
+
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+
+    return render_template("home.html")
+
+
+# =====================================
 # REGISTRATION ROUTE
+# =====================================
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+
     if request.method == "POST":
 
-        name = request.form["name"]
-        email = request.form["email"]
-        password = request.form["password"]
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not name or not email or not password:
+            flash("Please fill in all fields.")
+            return render_template("register.html")
+
+        if len(password) < 6:
+            flash("Password must contain at least 6 characters.")
+            return render_template("register.html")
 
         hashed_password = generate_password_hash(password)
 
@@ -194,6 +243,7 @@ def register():
             )
 
             conn.commit()
+
             flash("Registration successful! Please login.")
             return redirect(url_for("login"))
 
@@ -206,14 +256,20 @@ def register():
     return render_template("register.html")
 
 
+# =====================================
 # LOGIN ROUTE
+# =====================================
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
+
     if request.method == "POST":
 
-        email = request.form["email"]
-        password = request.form["password"]
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
 
         conn = get_db_connection()
 
@@ -238,7 +294,10 @@ def login():
     return render_template("login.html")
 
 
+# =====================================
 # DASHBOARD ROUTE
+# =====================================
+
 @app.route("/dashboard")
 def dashboard():
 
@@ -249,7 +308,10 @@ def dashboard():
     return render_template("dashboard.html")
 
 
+# =====================================
 # LOGOUT ROUTE
+# =====================================
+
 @app.route("/logout")
 def logout():
 
@@ -257,40 +319,42 @@ def logout():
 
     flash("You have been logged out successfully.")
 
-    return redirect(url_for("login"))
+    return redirect(url_for("home"))
+
+
+# =====================================
+# RESUME ANALYZER PAGE
+# =====================================
 
 @app.route("/analyzer")
 def analyzer():
 
     if "user_id" not in session:
+        flash("Please login first.")
         return redirect(url_for("login"))
 
     return render_template("index.html")
 
+
+# =====================================
 # ABOUT US ROUTE
+# =====================================
+
 @app.route("/about")
 def about():
 
     return render_template("about.html")
 
 
-# HOME ROUTE
-@app.route("/")
-def home():
-
-    if "user_id" in session:
-        return redirect(url_for("dashboard"))
-
-    return redirect(url_for("register"))
-
+# =====================================
 # ANALYZE RESUME ROUTE
+# =====================================
+
 @app.route("/analyze", methods=["POST"])
 def analyze():
 
     if "user_id" not in session:
         return redirect(url_for("login"))
-
-    # Baaki existing code yahin rahega
 
     resume = request.files.get("resume")
     job_role = request.form.get("job_role")
@@ -323,6 +387,8 @@ def analyze():
     except Exception:
         return "Unable to read this PDF. Please upload a valid PDF resume."
 
+    # CHECK WHETHER PDF LOOKS LIKE A RESUME
+
     resume_indicators = [
         "technical skills",
         "skills",
@@ -344,7 +410,10 @@ def analyze():
     if matched_indicators < 2:
         return "This PDF does not appear to be a resume. Please upload your resume."
 
+    # =================================
     # EXTRACT SKILLS
+    # =================================
+
     found_skills = []
 
     for skill in skills_list:
@@ -358,17 +427,26 @@ def analyze():
         if re.search(pattern, resume_text, re.IGNORECASE):
             found_skills.append(skill)
 
+    # =================================
     # GET REQUIRED SKILLS
+    # =================================
+
     required_skills = job_skills.get(job_role, [])
 
+    # =================================
     # FIND MISSING SKILLS
+    # =================================
+
     missing_skills = [
         skill for skill in required_skills
         if skill.lower() not in
         [s.lower() for s in found_skills]
     ]
 
+    # =================================
     # CALCULATE SKILL MATCH PERCENTAGE
+    # =================================
+
     if required_skills:
         match_percentage = round(
             (len(required_skills) - len(missing_skills))
@@ -377,14 +455,20 @@ def analyze():
     else:
         match_percentage = 0
 
+    # =================================
     # CALCULATE NLP SIMILARITY
+    # =================================
+
     nlp_match_percentage = calculate_nlp_similarity(
         resume_text,
         job_role,
         required_skills
     )
 
+    # =================================
     # CREATE LEARNING PLAN
+    # =================================
+
     learning_plan = []
 
     for skill in missing_skills:
@@ -399,7 +483,10 @@ def analyze():
             "suggestion": suggestion
         })
 
+    # =================================
     # SHOW RESULT PAGE
+    # =================================
+
     return render_template(
         "result.html",
         job_role=job_role,
@@ -412,12 +499,16 @@ def analyze():
     )
 
 
-
+# =====================================
 # INITIALIZE DATABASE
+# =====================================
+
 create_users_table()
 
 
+# =====================================
 # RUN APPLICATION
+# =====================================
+
 if __name__ == "__main__":
     app.run(debug=True)
-
